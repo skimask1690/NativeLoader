@@ -179,6 +179,8 @@ int InvokeCalibratorElevation(const wchar_t* exePath) {
     pBindCtx->lpVtbl->Release(pBindCtx);
     
     if (FAILED(hrObj)) {
+        CoUninitialize();
+
         peb->ProcessParameters->ImagePathName = origImagePath;
         peb->ProcessParameters->CommandLine = origCommandLine;
 
@@ -187,8 +189,6 @@ int InvokeCalibratorElevation(const wchar_t* exePath) {
             UNICODE_STRING* pBase = (UNICODE_STRING*)&pSpoofed->Reserved4[0];
             *pBase = origBaseDllName;
         }
-
-        CoUninitialize();
 
         return FALSE;
     }
@@ -218,6 +218,8 @@ int InvokeCalibratorElevation(const wchar_t* exePath) {
     pBindCtx2->lpVtbl->Release(pBindCtx2);
     
     if (FAILED(hrObj2)) {
+        CoUninitialize();
+
         peb->ProcessParameters->ImagePathName = origImagePath;
         peb->ProcessParameters->CommandLine = origCommandLine;
 
@@ -226,8 +228,6 @@ int InvokeCalibratorElevation(const wchar_t* exePath) {
             UNICODE_STRING* pBase = (UNICODE_STRING*)&pSpoofed->Reserved4[0];
             *pBase = origBaseDllName;
         }
-
-        CoUninitialize();
 
         return FALSE;
     }
@@ -235,6 +235,8 @@ int InvokeCalibratorElevation(const wchar_t* exePath) {
     HRESULT hrReg = CMLuaUtil->lpVtbl->SetRegistryStringValue(CMLuaUtil, HKEY_LOCAL_MACHINE, regpath, calibrator, exePath);
 
     if (FAILED(hrReg)) {
+        CoUninitialize();
+
         peb->ProcessParameters->ImagePathName = origImagePath;
         peb->ProcessParameters->CommandLine = origCommandLine;
 
@@ -243,8 +245,6 @@ int InvokeCalibratorElevation(const wchar_t* exePath) {
             UNICODE_STRING* pBase = (UNICODE_STRING*)&pSpoofed->Reserved4[0];
             *pBase = origBaseDllName;
         }
-
-        CoUninitialize();
 
         return false;
     }
@@ -255,6 +255,8 @@ int InvokeCalibratorElevation(const wchar_t* exePath) {
     CMLuaUtil->lpVtbl->SetRegistryStringValue(CMLuaUtil, HKEY_LOCAL_MACHINE, regpath, calibrator, original); // Cleanup
     CMLuaUtil->lpVtbl->Release(CMLuaUtil);
 
+    CoUninitialize();
+
     peb->ProcessParameters->ImagePathName = origImagePath;
     peb->ProcessParameters->CommandLine = origCommandLine;
 
@@ -263,8 +265,6 @@ int InvokeCalibratorElevation(const wchar_t* exePath) {
         UNICODE_STRING* pBase = (UNICODE_STRING*)&pSpoofed->Reserved4[0];
         *pBase = origBaseDllName;
     }
-
-    CoUninitialize();
 
     return SUCCEEDED(hrColor);
 }
